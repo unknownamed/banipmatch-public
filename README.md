@@ -1,4 +1,4 @@
-<p align="center"><img src="frontend/public/icon-192.png" width="72" alt="반입맞춤 로고"></p>
+<p align="center"><img src="frontend/public/icon-192.png" width="64" alt="반입맞춤 로고"></p>
 
 # 반입맞춤
 
@@ -20,7 +20,7 @@
 
 ## 시연
 
-<img src="docs/readme/usage-flow.gif" width="1024" alt="반입시간 변경 확인부터 배차 조정, 조건 보완, 기사 알림과 응답까지의 실제 앱 조작 시연">
+<img src="docs/readme/usage-flow.gif" width="720" alt="반입시간 변경 확인부터 배차 조정, 조건 보완, 기사 알림과 응답까지의 실제 앱 조작 시연">
 
 약 2분 9초의 전체 사용 흐름입니다. 실제 앱을 조작한 기록이며, 배차표와 차량은 모의 데이터입니다. 발표에 사용한 별도 56초 영상과 PPTX 원본은 [대회 자료 다운로드](https://github.com/unknownamed/banipmatch-public/releases/tag/competition-2026)에 보관했습니다.
 
@@ -33,7 +33,7 @@
 | 5. 확정·전달 | 변경안을 확정하고 기사에게 전달 | 차량별 변경 명세와 전달 상태 |
 | 6. 응답 확인 | 기사의 수행 가능·곤란 답변을 확인 | 답변과 사유, 추가 대응이 필요한 작업 |
 
-<img src="docs/readme/readme-2-compare.png" width="960" alt="차량별 원래 배차와 최소 변경안의 시간표 비교">
+<img src="docs/readme/readme-2-compare.png" width="720" alt="차량별 원래 배차와 최소 변경안의 시간표 비교">
 
 차량별 시간표에서 원래 배차와 조정안을 나란히 비교합니다. 출발한 작업과 변경할 수 없는 예약은 고정하고, 준비 시각·차량 규격·중량·복귀 시각·근무시간을 만족하는 작업만 조정합니다.
 
@@ -92,7 +92,7 @@ deployment/    배포 설정 예시
 
 ## 대회 기록
 
-<a href="https://www.changwon.ac.kr/ce/na/ntt/selectNttInfo.do?nttSn=1446974&mi=6636"><img src="docs/competition/award-ceremony.jpg" width="960" alt="2026년 11월 27일 스마트물류 문제해결 경진대회 시상식 단체사진"></a>
+<a href="https://www.changwon.ac.kr/ce/na/ntt/selectNttInfo.do?nttSn=1446974&mi=6636"><img src="docs/competition/award-ceremony.jpg" width="720" alt="2026년 11월 27일 스마트물류 문제해결 경진대회 시상식 단체사진"></a>
 
 2026 스마트물류 **문제해결** 경진대회 시상식 단체사진. 사진: 국립창원대학교. [학교 기사 원문](https://www.changwon.ac.kr/ce/na/ntt/selectNttInfo.do?nttSn=1446974&mi=6636)에 반입맞춤의 최우수상(창원특례시장상) 수상이 소개돼 있습니다.
 
@@ -100,6 +100,6 @@ deployment/    배포 설정 예시
 
 국립창원대학교 컴퓨터공학과 학생 4명이 설계·구현·검증을 함께 진행했습니다.
 
-| [<img src="https://avatars.githubusercontent.com/u/206541113?v=4" width="72" alt="황대겸 GitHub 프로필"><br>황대겸](https://github.com/unknownamed) | [<img src="https://avatars.githubusercontent.com/u/144667878?v=4" width="72" alt="안선효 GitHub 프로필"><br>안선효](https://github.com/He6venly) | [<img src="https://avatars.githubusercontent.com/u/110101065?v=4" width="72" alt="최길웅 GitHub 프로필"><br>최길웅](https://github.com/choigilung) | [<img src="https://avatars.githubusercontent.com/u/214914534?v=4" width="72" alt="심민준 GitHub 프로필"><br>심민준](https://github.com/S-minjun) |
+| [<img src="https://avatars.githubusercontent.com/u/206541113?v=4" width="64" alt="황대겸 GitHub 프로필"><br>황대겸](https://github.com/unknownamed) | [<img src="https://avatars.githubusercontent.com/u/144667878?v=4" width="64" alt="안선효 GitHub 프로필"><br>안선효](https://github.com/He6venly) | [<img src="https://avatars.githubusercontent.com/u/110101065?v=4" width="64" alt="최길웅 GitHub 프로필"><br>최길웅](https://github.com/choigilung) | [<img src="https://avatars.githubusercontent.com/u/214914534?v=4" width="64" alt="심민준 GitHub 프로필"><br>심민준](https://github.com/S-minjun) |
 |:---:|:---:|:---:|:---:|
 | 팀장 · 최적화 엔진<br>통합·배포·보고서 | 서버 API · DB<br>알림·응답 | 담당자·기사 화면<br>프론트엔드 | 실제 자료 검증<br>모의 데이터 |
