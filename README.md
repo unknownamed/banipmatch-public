@@ -1,184 +1,105 @@
-<p align="center"><img src="frontend/public/icon-192.png" width="88" alt="반입맞춤 로고"></p>
+<p align="center"><img src="frontend/public/icon-192.png" width="72" alt="반입맞춤 로고"></p>
 
-<h1 align="center">반입맞춤</h1>
+# 반입맞춤
 
-<p align="center">
-  부산항 신항 컨테이너 운송사를 위한 배차 조정 서비스입니다.<br>
-  터미널이 반입 마감을 바꾸면 남은 배차를 가장 적게 고쳐 다시 맞추고, 일정이 바뀐 기사에게만 알려 줍니다.
-</p>
+**반입 마감이 바뀌어도, 배차는 필요한 만큼만.**
 
-<p align="center">
-  <a href="https://banipmatch.duckdns.org"><b>서비스 열기</b></a> |
-  <a href="docs/report/final/report.html">문제해결 보고서</a> |
-  <a href="backend/engine/OPTIMIZATION.md">최적화 모형</a> |
-  <a href="docs/deployment/production.md">운영 서버 구성</a> |
-  <a href="CHANGELOG.md">변경 이력(v1.0.0)</a>
-</p>
+부산항 신항 컨테이너 운송사의 배차 담당자를 위한 웹 서비스입니다. 터미널의 반입시간이 바뀌면 기존 배차에 미치는 영향을 확인하고, 이미 출발한 작업은 지키면서 남은 일정을 조정합니다. 담당자가 확정한 변경은 해당 기사에게 전달하고, 수행 가능 여부까지 확인합니다.
 
-<p align="center">
-  <a href="https://github.com/unknownamed/banipmatch-public/actions/workflows/development-checks.yml"><img src="https://github.com/unknownamed/banipmatch-public/actions/workflows/development-checks.yml/badge.svg" alt="서버 검사"></a>
-  <a href="https://github.com/unknownamed/banipmatch-public/actions/workflows/frontend-checks.yml"><img src="https://github.com/unknownamed/banipmatch-public/actions/workflows/frontend-checks.yml/badge.svg" alt="화면 검사"></a>
-</p>
+**2026 국립창원대학교 스마트물류 문제해결 경진대회 최우수상 · 창원특례시장상**<br>
+국립창원대학교 컴퓨터공학과 · 팀 반입맞춤 · 2026.11.27.<br>
+[학교 수상 소식](https://www.changwon.ac.kr/ce/na/ntt/selectNttInfo.do?nttSn=1446974&mi=6636) · [발표자료](docs/presentation/presentation.pdf) · [보고서](docs/report/final/report-public.pdf) · [문서 모음](docs/README.md)
 
-<p align="center"><img src="docs/readme/usage-flow.gif" width="960" alt="사용 흐름: 받은 변경, 점검 결과, 조정안 비교, 차량 지도, 조건 보완, 확정, 기사 연결과 전달, 기사 응답"></p>
-<p align="center"><sub>운영 중인 서비스를 실제로 조작한 화면입니다(약 2분). 변경을 받은 뒤 기사 휴대폰에 알림이 가고 기사가 답할 때까지의 과정을 담았습니다.</sub></p>
+## 어떤 문제를 해결하나요?
 
-2026 국립창원대학교 스마트물류 문제해결 경진대회에 낸 팀 반입맞춤의 작품입니다.
+수출 컨테이너는 정해진 시간 안에 터미널로 들어가야 합니다. 이때 마지막으로 들어갈 수 있는 시각이 <strong>반입 마감(CCT)</strong>입니다. 마감이 앞당겨지면, 변경 전에는 가능했던 운행도 늦을 수 있습니다.
 
-## 만든 이유
+예를 들어 작업 20건을 차량 8대에 배정한 뒤 마감이 2시간 30분 앞당겨졌다고 가정했습니다. 원래 배차에서는 4건이 도착 여유를 충족하지 못합니다. 전체 배차를 새로 짜면 정상적으로 운행할 수 있던 작업까지 바뀔 수 있고, 그만큼 기사에게 다시 전달해야 할 일정도 늘어납니다.
 
-터미널이 수출 컨테이너의 반입 마감(CCT)을 바꾸면, 운송사 배차 담당자는 남은 배차표를 손으로 다시 짜고 일정이 바뀐 기사에게 전화나 메신저로 하나씩 알려야 합니다. 마감이 앞당겨질수록 시간은 부족한데 고칠 곳은 많아집니다. 반입맞춤은 변경을 받는 순간부터 기사의 답을 받을 때까지를 한 화면에서 끝낼 수 있게 만들었습니다.
+반입맞춤은 **마감을 지킬 수 있는 작업을 먼저 최대한 배정하고, 그 안에서 바꾸는 작업을 줄이는 방식**으로 이 문제를 다룹니다. 준비가 늦어 어떤 차량으로도 맞출 수 없는 작업은 숨기지 않고 따로 표시합니다.
 
-## 주요 기능
+## 시연
 
-1. **영향 점검.** 바뀐 마감을 받으면 원래 배차대로 갈 때 마감을 넘기는 컨테이너가 몇 건인지, 왜 늦는지부터 보여 줍니다.
-2. **최소 변경 재배차.** 이미 출발한 차량은 그대로 두고, 늦는 컨테이너를 최대한 줄인 다음 바뀌는 작업이 가장 적은 배차를 찾습니다.
-3. **조건 보완.** 화주가 상차 준비를 앞당길 수 있거나 차량을 더 구했다면 그 조건을 넣어 다시 계산하고 전후를 비교합니다. 오늘 운행할 수 없는 차량도 뺄 수 있습니다.
-4. **확정과 기사 전달.** 담당자가 확정하면 일정이 바뀐 차량의 기사에게만 변경 내용과 알림을 보냅니다. 기사는 앱을 설치하지 않고 링크로 연결해 '수행 가능' 또는 '수행 곤란'으로 답하고, 그 답은 담당자 화면에 바로 표시됩니다.
+<img src="docs/readme/usage-flow.gif" width="1024" alt="반입시간 변경 확인부터 배차 조정, 조건 보완, 기사 알림과 응답까지의 실제 앱 조작 시연">
 
-받은 공지에 따라 처리 방식이 달라집니다.
+약 2분 9초의 전체 사용 흐름입니다. 실제 앱을 조작한 기록이며, 배차표와 차량은 모의 데이터입니다. 발표에 사용한 별도 56초 영상과 PPTX 원본은 [대회 자료 다운로드](https://github.com/unknownamed/banipmatch-public/releases/tag/competition-2026)에 보관했습니다.
 
-| 받은 공지 | 처리 방식 |
-|---|---|
-| 마감이 앞당겨짐(확정) | 늦는 컨테이너와 원인을 찾고 최소 변경안을 계산합니다. 어떤 차량으로도 맞출 수 없는 건은 미배정으로 두고 이유를 알려 줍니다. |
-| 마감이 늦춰짐(확정) | 원래 배차로 문제가 없으면 아무것도 바꾸지 않습니다. |
-| 마감 변경 예정(확정 전) | 배차는 그대로 두고, 공지대로 확정되면 어떤 영향이 있는지만 미리 보여 줍니다. |
-| 상차 준비 시각이 비어 있음 | 0분으로 가정하지 않고 계산을 멈춥니다. 담당자가 값을 채우면 다시 계산합니다. |
-| 현장 조건이 바뀜 | 준비 시각, 추가 차량, 운행 불가 차량을 넣어 같은 기준으로 다시 계산하고 전후를 비교합니다. |
-
-## 바로 써 보기
-
-운영 중인 서비스에서 약 5분이면 처음부터 끝까지 해 볼 수 있습니다.
-
-1. https://banipmatch.duckdns.org 에 접속합니다. 가입은 필요 없고, 방문자마다 따로 작업공간이 열립니다(24시간).
-2. **받은 변경**에서 'HJNC BHMN … 반입 마감 2시간 30분 앞당김'을 고르고 **영향 확인하고 조정안 보기**를 누릅니다. 10초쯤 뒤 점검 결과가 나옵니다.
-3. **점검 결과**에서 요약, 조정안 비교(시간 막대), 차량 지도를 차례로 봅니다.
-4. **조건 보완**에서 확인이 필요한 컨테이너(BNJU 100208 3)의 상차 준비 시각을 40분 앞당기고, 외부 차량 1대를 추가합니다(시작 위치 녹산 차고지, 20ft·40ft 모두 선택, 운행 시작은 앞당긴 준비 시각, 근무 종료는 그 4시간 뒤). 그다음 **다시 계산**을 누릅니다. 남아 있던 1건까지 배정되고 전후 비교가 나옵니다.
-5. **확정**에서 남는 위험을 확인하고 확정하면 **기사 전달**에 차량별 변경 내용과 기사 안내문이 나옵니다.
-6. **기사 전달**의 '알림 사용 코드'에 코드를 넣고 **알림 기능 켜기**를 누릅니다. 실제 휴대폰 알림을 남용하지 않도록 둔 코드이고, 심사위원께는 제출한 보고서 4.1절에 적어 드렸습니다.
-7. 차량 하나의 **안내문·연결 링크 복사**로 받은 링크를 휴대폰에서 열고 **연결하고 알림 받기**를 누릅니다. 카카오톡 안에서 열렸다면 다른 브라우저로 여세요. 아이폰은 공유 버튼에서 '홈 화면에 추가'한 뒤 엽니다.
-8. PC에서 **연결된 기사에게 보내기**를 누르면 휴대폰에 알림이 옵니다. 휴대폰에서 '수행 가능' 또는 '수행 곤란'으로 답하면 PC 화면에 바로 표시됩니다.
-
-왼쪽 메뉴의 **입항 선박**과 **터미널 일정**에서는 서버가 수집한 HJNC 일정과 기상청 관측을 볼 수 있습니다.
-
-## 화면
-
-| 점검 결과 | 조건 보완 결과 |
-|---|---|
-| ![점검 결과](docs/readme/readme-1-result.png) | ![조건 보완 결과](docs/readme/readme-3-revision.png) |
-
-**원래 배차와 최소 변경안 비교.** 차량마다 위 줄이 원래 배차, 아래 줄이 최소 변경안입니다. 빨간 막대는 마감을 넘기는 작업, 초록 막대는 바뀐 작업입니다.
-
-<img src="docs/readme/readme-2-compare.png" width="860" alt="원래 배차와 최소 변경안 시간 막대 비교">
-
-**차량 지도.** 차량 위치와 반입 마감까지 남은 시간, 실시간 교통을 함께 보여 줍니다.
-
-<img src="docs/readme/readme-4-map.jpg" width="860" alt="차량 지도">
-
-| 담당자 화면에 표시된 기사 응답 | 기사 휴대폰 |
-|---|---|
-| ![기사 응답](docs/readme/readme-5-response.png) | <img src="docs/readme/readme-6-phone.png" width="300" alt="기사 휴대폰 화면"> |
-
-## 계산 결과
-
-모의 배차(작업 20건, 차량 8대)에서 네 가지 방법을 같은 입력과 같은 계산 시간으로 비교했습니다.
-
-| 사례 | 원래 배차 | 마감순 재배치 | 전체 재배치 | 최소 변경안 |
-|---|---:|---:|---:|---:|
-| BHMN 마감 2시간 30분 앞당김: 마감을 넘기는 운행 | 4 | 0 | 0 | **0** |
-| 같은 사례: 바뀌는 작업 / 연락할 기사 | 0 / 0 | 16 / 8 | 11 / 7 | **5 / 4** |
-| BE221E 마감 1시간 30분 앞당김: 바뀌는 작업 | - | 16 | 16 | **2** |
-
-`python tools/report_demo_scenarios.py`로 같은 결과를 다시 계산할 수 있습니다.
-
-## 시작하기
-
-Python 3.12와 Node.js 24가 필요합니다.
-
-```powershell
-# 서버
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -r backend/data/requirements.txt -r requirements-workflow.txt
-$env:BANIPMATCH_DEMO='1'; $env:BANIPMATCH_WORKFLOW='1'; $env:BANIPMATCH_RUN_MODE='engine'
-$env:BANIPMATCH_CORS_ORIGINS='http://localhost:5173'
-.\.venv\Scripts\python.exe -m uvicorn backend.webapp:create --factory --port 8000
-
-# 화면 (다른 터미널에서)
-cd frontend
-npm ci --ignore-scripts
-$env:VITE_API_MODE='v2'; npm run dev   # http://localhost:5173
-```
-
-지도를 보려면 카카오 JavaScript 키가, 기사 알림을 보내려면 VAPID 키가 필요합니다. 설정 방법은 `.env.example`과 `deployment/cloud/app.env.example`에 있습니다. 키가 없어도 배차 계산, 조건 보완, 확정은 그대로 동작합니다. 운영 서버를 올리는 방법은 [운영 서버 구성](docs/deployment/production.md)에 정리했습니다.
-
-## 기술 스택
-
-| 영역 | 사용 기술 |
-|---|---|
-| 배차 계산 | Python 3.12, Google OR-Tools CP-SAT |
-| 서버 | FastAPI, SQLite(방문자마다 따로 쓰는 작업공간), 웹 푸시(VAPID) |
-| 화면 | React 18, TypeScript, Vite, PWA, 카카오 지도 |
-| 운영 | AWS Lightsail(서울), Caddy(HTTPS), systemd, GitHub Actions |
-
-## 폴더 구조
-
-```
-backend/
-  engine/      배차 엔진(원래 배차, 마감순, 전체 재배치, 최소 변경안)과 모형 설명 OPTIMIZATION.md
-  workflow/    운영 API(작업공간, 계산 대기열, 독립 검사, 확정, 기사 전달, 응답, 위치)
-  api/ data/   입력 검증, v0.1 계약, 실제 자료 변환
-frontend/      담당자 화면과 기사 화면
-tools/         실제 자료 수집, 실험과 보고서 재현, 제출 묶음 생성
-tests/         서버, 엔진, 계약 시험
-docs/          보고서, 개발 계약, 실험 원자료, 자료 검증 기록, 팀 문서
-deployment/    운영 서버 설정 예시(Caddy, systemd, 환경 변수)
-```
-
-## 데이터
-
-실제로 받을 수 있는 공개 자료는 실제 자료를 썼습니다. 운송사의 배차표와 차량 정보는 공개 자료가 없어서 팀이 모의 자료를 만들었고, 거리와 시간은 실제 도로를 기준으로 계산했습니다.
-
-| 자료 | 출처 | 구분 |
+| 순서 | 담당자가 하는 일 | 서비스가 보여 주는 것 |
 |---|---|---|
-| 선석 배정, 반입 시작과 마감 | HJNC 공개 조회(서버가 1시간마다 수집) | 실제 |
-| 해상 관측과 특보 | 기상청 API허브(30분마다 수집, 하루 한도의 0.5%) | 실제 |
-| 지도, 위성 사진, 실시간 교통 | 카카오 지도 JavaScript API | 실제 |
-| 도로 경로 | OpenStreetMap, OSRM | 실제 |
-| 기사 알림과 위치 | 웹 푸시, 브라우저 위치(기사가 동의한 경우) | 실제 |
-| 배차표, 차량, 컨테이너 | 팀이 만든 모의 자료 | 모의 |
+| 1. 변경 확인 | 터미널에서 확인한 반입 시작·마감을 선택 | 변경 출처와 시각, 확정 여부 |
+| 2. 영향 점검 | 기존 배차에 생긴 문제를 확인 | 늦을 작업, 부족한 시간과 조건 |
+| 3. 조정안 비교 | 원래 배차와 최소 변경안을 비교 | 바뀐 작업·차량, 남은 미배정 작업 |
+| 4. 조건 보완 | 준비 시각이나 가용 차량을 수정 | 같은 기준으로 다시 계산한 전후 차이 |
+| 5. 확정·전달 | 변경안을 확정하고 기사에게 전달 | 차량별 변경 명세와 전달 상태 |
+| 6. 응답 확인 | 기사의 수행 가능·곤란 답변을 확인 | 답변과 사유, 추가 대응이 필요한 작업 |
 
-자료별 위치는 다음과 같습니다. 수집 주기와 호출 한도, 품질 규칙은 [보고서 2장](docs/report/final/report.html)에 정리했습니다.
+<img src="docs/readme/readme-2-compare.png" width="960" alt="차량별 원래 배차와 최소 변경안의 시간표 비교">
 
-| 내용 | 위치 |
-|---|---|
-| 실제 자료 수집 코드(한도와 실패 처리 포함) | [`tools/collect_live_reference.py`](tools/collect_live_reference.py) |
-| 실제 응답 검증 기록(HJNC, 기상청, 도로공사, AIS, ORS) | [`docs/data/`](docs/data) |
-| 시연용 공지 5종의 모의 배차 입력 | [`frontend/src/fixtures/`](frontend/src/fixtures) (`demo-02-*.synthetic.json`) |
-| 도로 경로 | [`frontend/src/fixtures/road-routes.osm.json`](frontend/src/fixtures/road-routes.osm.json) |
-| 실험 입력과 결과(80회 평가, 무작위 입력 검사, 시연 사례) | [`docs/experiments/`](docs/experiments) |
-| 입력 규격(OpenAPI, JSON Schema, SQL)과 예제 | [`docs/development/`](docs/development) |
+차량별 시간표에서 원래 배차와 조정안을 나란히 비교합니다. 출발한 작업과 변경할 수 없는 예약은 고정하고, 준비 시각·차량 규격·중량·복귀 시각·근무시간을 만족하는 작업만 조정합니다.
 
-## 시험
+## 왜 부산항 신항 HJNC인가요?
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q          # 서버와 엔진 680개
-cd frontend; npm test                            # 화면 189개
-python tools/check_engine_robustness.py .        # 무작위 입력 24회를 별도 규칙으로 검사
+HJNC(한진부산컨테이너터미널)는 항차별 반입시간을 공개하며, [공식 공지](https://www.hjnc.co.kr/board/notice/detail?no=1381)에서 지연 반입에 따른 재조작과 운영 차질을 설명합니다. 공개된 업무 규칙과 실제 일정으로 문제를 확인할 수 있어 첫 적용 대상으로 정했습니다. 대상 업무는 **일반 수출 Dry 컨테이너 반입**입니다.
+
+2026년 11월 11일·13일에 저장한 일정의 공통 항차 25개 중 19개에서 마감 시각이 달랐습니다. 두 시점의 차이이며, 하루 평균 변경 횟수나 모든 항만의 발생률을 뜻하지 않습니다. [관측 원자료와 실제 항차 실험](docs/experiments/real-voyage-and-split-2026-11-13/README.md)
+
+선석을 배정하거나 터미널 예약을 변경하는 서비스는 아닙니다. 기존 운송관리시스템(TMS)의 배차표를 바탕으로 **반입시간 변경 후의 점검·조정·전달**에 집중합니다. 상용 TMS보다 우수하다는 비교 실험은 수행하지 않았습니다.
+
+## 무엇을 검증했나요?
+
+대표 시연은 **모의 작업 20건·차량 8대, 마감 2시간 30분 앞당김, 같은 입력과 10초 계산 제한**으로 비교했습니다.
+
+| 비교 지표 | 마감순 재배치 | 전체 재배치 | 최소 변경안 |
+|---|---:|---:|---:|
+| 바뀐 작업 | 16건 | 11건 | **5건** |
+| 변경 내용을 전달할 기사 | 8명 | 7명 | **4명** |
+| 미배정 작업 | 1건 | 1건 | 1건 |
+
+세 방법은 같은 작업을 처리했습니다. 최소 변경안은 마감순 재배치보다 변경 작업을 약 **69%**, 연락 대상을 **50%** 줄였습니다. 원래 위험 작업 4건 중 3건을 조정했고, 준비 지연으로 해결하지 못한 1건은 미배정으로 남겼습니다. 실제 운송사의 비용 절감률이나 전체 사례의 평균 개선율은 아닙니다.
+
+별도로 80회 통제 평가, 무작위 입력 24회, 실제 HJNC 반입시간을 넣은 모의 배차를 확인했습니다. 변경을 줄이면 이동시간이 늘어나는 사례가 있었고, 50건 입력에서는 제한 시간 안에 최적성을 증명하지 못했습니다. [실험 조건·결과·한계](docs/evaluation.md)
+
+## 데이터와 계산 방식
+
+| 구분 | 사용하는 자료 | 역할 |
+|---|---|---|
+| 실제 공개 자료 | HJNC 항차 일정, 기상청 관측·특보 | 출처와 수신 시각을 갖춘 참고 정보 |
+| 지도·도로 | 카카오 지도, OpenStreetMap·OSRM | 지도 표시와 도로망 기반 이동시간 추정 |
+| 모의 자료 | 배차표, 차량·화물, 준비 시각 | 계산과 시연에 사용하는 입력 |
+| 동의한 사용자의 입력 | 기사 응답, 선택한 위치 공유 | 담당자와 기사의 전달·응답 확인 |
+
+수집된 항만·기상 정보를 곧바로 배차 변경 지시로 쓰지 않습니다. 확인된 반입시간과 계산용 입력을 구분하며, 선박 지연만으로 마감 연장을 추정하거나 기상을 지연 원인으로 단정하지 않습니다.
+
+엔진은 Google OR-Tools CP-SAT를 사용합니다. **미배정 최소 → 변경 작업 최소 → 이동시간 최소** 순서로 계산하며, 상위 목표를 악화시키면서 하위 목표만 개선하지 않습니다. 계산 결과는 별도 일정 검사와 확정 직전 재검사를 거칩니다. [시스템 구조](docs/architecture.md) · [최적화 모형](backend/engine/OPTIMIZATION.md)
+
+## 실행과 문서
+
+- [로컬 실행](docs/getting-started.md): Python·Node.js 설치부터 담당자 화면 실행까지
+- [문서 목차](docs/README.md): 보고서, 발표자료, API·DB 규격, 데이터, 실험 결과
+- [대회 기록과 원본](docs/competition/README.md): 공고 HWP, 당일 안내 PDF, 수상 기사, 제출 자료
+- [기여 안내](CONTRIBUTING.md): 개발 규칙과 검사 절차
+
+개발 환경은 Python 3.12, FastAPI, OR-Tools, SQLite와 React 18, TypeScript, Vite입니다. 대회 시연은 AWS Lightsail·Caddy 환경에서 진행했습니다. [당시 배포 주소](https://banipmatch.duckdns.org)의 현재 가동 여부는 확인하지 않았으며, 로컬 실행과 위 영상으로 내용을 확인할 수 있습니다.
+
+```text
+backend/       배차 엔진, API, 저장·전달 흐름, 데이터 처리
+frontend/      배차 담당자·기사 화면
+tests/         서버·엔진·계약 검사
+tools/         자료 수집, 실험·보고서 재현
+docs/          사용 안내, 설계·규격, 실험, 대회 자료
+deployment/    배포 설정 예시
 ```
 
-PR을 올리면 GitHub Actions가 서버, 화면, 계약 검사를 자동으로 실행합니다.
+## 대회 기록
 
-## 팀
+<a href="https://www.changwon.ac.kr/ce/na/ntt/selectNttInfo.do?nttSn=1446974&mi=6636"><img src="docs/competition/award-ceremony.jpg" width="960" alt="2026년 11월 27일 스마트물류 문제해결 경진대회 시상식 단체사진"></a>
 
-| 이름 | 맡은 일 |
-|---|---|
-| 황대겸 | 팀장, 최적화 엔진, 통합, 운영 배포, 보고서 |
-| 안선효 | 서버 API, DB, 알림 |
-| 최길웅 | 담당자 화면과 기사 화면 |
-| 심민준 | 실제 자료 검증, 모의 데이터 |
+2026 스마트물류 **문제해결** 경진대회 시상식 단체사진. 사진: 국립창원대학교. [학교 기사 원문](https://www.changwon.ac.kr/ce/na/ntt/selectNttInfo.do?nttSn=1446974&mi=6636)에 반입맞춤의 최우수상(창원특례시장상) 수상이 소개돼 있습니다.
 
-팀 개발 규칙은 [개발자 안내](docs/team/developer-guide.md)와 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.
+## 팀 반입맞춤
 
-## 출처
+국립창원대학교 컴퓨터공학과 학생 4명이 설계·구현·검증을 함께 진행했습니다.
 
-지도는 Kakao, 도로 자료는 OpenStreetMap contributors(ODbL), 경로 계산은 OSRM, 기상 자료는 기상청 API허브, 선석 일정은 HJNC 공개 조회를 사용했습니다. 아이콘은 Lucide(ISC), 최적화 도구는 Google OR-Tools(Apache 2.0)입니다. 배차 시연에 나오는 선박명, 회사명, 배차 자료는 모두 가상입니다.
+| [<img src="https://avatars.githubusercontent.com/u/206541113?v=4" width="72" alt="황대겸 GitHub 프로필"><br>황대겸](https://github.com/unknownamed) | [<img src="https://avatars.githubusercontent.com/u/144667878?v=4" width="72" alt="안선효 GitHub 프로필"><br>안선효](https://github.com/He6venly) | [<img src="https://avatars.githubusercontent.com/u/110101065?v=4" width="72" alt="최길웅 GitHub 프로필"><br>최길웅](https://github.com/choigilung) | [<img src="https://avatars.githubusercontent.com/u/214914534?v=4" width="72" alt="심민준 GitHub 프로필"><br>심민준](https://github.com/S-minjun) |
+|:---:|:---:|:---:|:---:|
+| 팀장 · 최적화 엔진<br>통합·배포·보고서 | 서버 API · DB<br>알림·응답 | 담당자·기사 화면<br>프론트엔드 | 실제 자료 검증<br>모의 데이터 |

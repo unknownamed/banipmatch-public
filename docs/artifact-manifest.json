@@ -1,0 +1,48 @@
+{
+  "recorded_on": "2026-12-01",
+  "release": "https://github.com/unknownamed/banipmatch-public/releases/tag/competition-2026",
+  "files": [
+    {
+      "path": "docs/report/final/report-public.pdf",
+      "bytes": 4480125,
+      "sha256": "08f70e6e374756c5ad07c893b066cbfd729d82efb8a127d92bb01edb81ba6d74",
+      "note": "제출 PDF에서 알림 접근 코드 1곳만 삭제. 나머지 페이지·서식 보존"
+    },
+    {
+      "path": "docs/presentation/presentation.pdf",
+      "bytes": 5386473,
+      "sha256": "654de61a8fcc3ab94a5b1f83d87452cffaeb2b0c4b1ffba7b9295dd744cf3e52",
+      "note": "제출 원본과 동일"
+    },
+    {
+      "path": "docs/competition/competition-notice.hwp",
+      "bytes": 125440,
+      "sha256": "972be7e79b2734ccc621f0682f77097340333b56a7739b6e799ff905646c10c7",
+      "note": "참가 당시 원본 공고·빈 양식"
+    },
+    {
+      "path": "docs/competition/event-guide.pdf",
+      "bytes": 123804,
+      "sha256": "b05c0c1a2a2f7bbcf137b3ddaf8d15a4d5c569b45460ffb8221151fee6584d43",
+      "note": "주최 측 11/23 안내 메일 첨부 원본"
+    },
+    {
+      "path": "docs/competition/award-ceremony.jpg",
+      "bytes": 308911,
+      "sha256": "617a2f64d3341bb110467c44255f83478f4e1bcf6c36d68f846a16a9053513e6",
+      "note": "학교 기사 단체사진 원본"
+    },
+    {
+      "release_asset": "반입맞춤_발표자료.pptx",
+      "bytes": 123970662,
+      "sha256": "6285cc14ed762b9536644a36eb7d409b9910f694f357c6af57e3a3fb746b9788",
+      "note": "제출 PPTX의 접근 코드 텍스트만 제외한 편집 가능 사본"
+    },
+    {
+      "release_asset": "반입맞춤_시연영상.mp4",
+      "bytes": 102080274,
+      "sha256": "141726a4af7744efad5c94a41517c1f6470bfcbebc4c3132b374309503210643",
+      "note": "11/19 제출 원본, GitHub Releases 보관"
+    }
+  ]
+}
