@@ -33,13 +33,13 @@
       "note": "학교 기사 단체사진 원본"
     },
     {
-      "release_asset": "반입맞춤_발표자료.pptx",
+      "release_asset": "banipmatch-presentation.pptx",
       "bytes": 123970662,
       "sha256": "6285cc14ed762b9536644a36eb7d409b9910f694f357c6af57e3a3fb746b9788",
       "note": "제출 PPTX의 접근 코드 텍스트만 제외한 편집 가능 사본"
     },
     {
-      "release_asset": "반입맞춤_시연영상.mp4",
+      "release_asset": "banipmatch-presentation-demo.mp4",
       "bytes": 102080274,
       "sha256": "141726a4af7744efad5c94a41517c1f6470bfcbebc4c3132b374309503210643",
       "note": "11/19 제출 원본, GitHub Releases 보관"
