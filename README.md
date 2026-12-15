@@ -12,9 +12,9 @@
 
 ## 시연
 
-<img src="docs/readme/usage-flow.gif" width="720" alt="반입시간 변경 확인부터 배차 조정, 조건 보완, 기사 알림과 응답까지의 실제 앱 조작 시연">
+<a href="docs/readme/demo.mp4"><img src="docs/readme/demo.gif" width="720" alt="반입 마감 변경 확인부터 조정안 비교, 기사 알림과 응답, 실제 위치 공유까지의 시연"></a>
 
-약 2분 9초의 전체 사용 흐름입니다. 실제 앱을 조작한 기록이며, 배차표와 차량은 모의 데이터입니다. 발표에 사용한 별도 56초 영상과 PPTX 원본은 [대회 자료 다운로드](https://github.com/unknownamed/banipmatch-public/releases/tag/competition-2026)에 보관했습니다.
+발표에 사용한 시연을 README용으로 줄인 것입니다. 실제 앱 화면을 녹화해 단계 자막과 확대를 더했고, 배차표와 차량은 모의 데이터입니다. 편집 없이 이어서 조작한 약 2분 9초 기록은 [전체 사용 흐름 GIF](docs/readme/usage-flow.gif)에 있고, 원본 영상과 PPTX는 [대회 자료 다운로드](https://github.com/unknownamed/banipmatch-public/releases/tag/competition-2026)에 보관했습니다.
 
 | 순서 | 담당자가 하는 일 | 서비스가 보여 주는 것 |
 |---|---|---|
