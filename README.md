@@ -79,7 +79,7 @@ HJNC(한진부산컨테이너터미널)는 항차별 반입시간을 공개하�
 - [대회 기록과 원본](docs/competition/README.md): 공고 HWP, 당일 안내 PDF, 수상 기사, 제출 자료
 - [기여 안내](CONTRIBUTING.md): 개발 규칙과 검사 절차
 
-개발 환경은 Python 3.12, FastAPI, OR-Tools, SQLite와 React 18, TypeScript, Vite입니다. 대회 시연은 AWS Lightsail·Caddy 환경에서 진행했습니다. [당시 배포 주소](https://banipmatch.duckdns.org)의 현재 가동 여부는 확인하지 않았으며, 로컬 실행과 위 영상으로 내용을 확인할 수 있습니다.
+개발 환경은 Python 3.12, FastAPI, OR-Tools, SQLite와 React 18, TypeScript, Vite입니다. 대회 기간에는 AWS Lightsail·Caddy 환경에 배포해 심사를 받았고, 심사가 끝난 뒤 서버를 내렸습니다. 지금은 로컬 실행과 위 영상으로 내용을 확인할 수 있습니다.
 
 ```text
 backend/       배차 엔진, API, 저장·전달 흐름, 데이터 처리
